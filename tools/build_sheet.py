@@ -60,9 +60,11 @@ FONT.update({
     " ": ["..", "", "", "", "", "", ""],
 })
 
-STATS = [  # (name, level out of 10)
+STATS = [  # (name, level out of 10); Linux and CI/CD added 2026-12-22 (Snow: GitLab runner and GitHub Actions done before)
     ("Networks", 6),
+    ("Linux", 6),
     ("Infrastructure", 6),
+    ("CI/CD", 5),
     ("PHP and WordPress", 6),
     ("Python", 6),
     ("Testing", 7),
@@ -81,6 +83,44 @@ QUESTS = [  # (status, quest): only quests Snow committed to on 2026-12-22; stat
     ("Next", "AWS, built with Terraform"),
     ("Next", "a small RAG project"),
 ]
+IDENTITY = [  # drafted 2026-12-22 from the fact bank; Snow checks each line
+    ("Class", "Full-stack engineer"),
+    ("Origin", "Ipoh. Electronics, then networks"),
+    ("Trait", "reads the logs first"),
+    ("Gear", "MikroTik, Proxmox, Claude Code"),
+]
+LEGEND = "5-6 shipped, relied on   7-8 designed, hardened   9-10 can teach"
+
+# A bigger Snow, drawn from his GitHub avatar: messy black hair, round glasses, dark hoodie.
+PORTRAIT = [
+    ".......HH..HHH.......",
+    ".....HHHHHHHHHHH.....",
+    "...HHHHHhHHHHHHHHH...",
+    "..HHHHHhHHHHHhHHHHH..",
+    "..HHHHHHHHHHHHHHHHHH.",
+    ".HHHHSSSSHHHHSSSHHHH.",
+    ".HHHSSSSSSSSSSSSSHHH.",
+    ".HHSSSSSSSSSSSSSSSHH.",
+    ".HHGGGGGSSSSGGGGGSH..",
+    ".HGLlLLGGGGGLlLLGSS..",
+    ".HGLKLLGSSSGLKLLGSs..",
+    ".HGLLLLGSSSGLLLLGSs..",
+    "..SGGGGGSSSSGGGGGSs..",
+    "..SSSSSSSSsSSSSSSSs..",
+    "..sSSSSSSSsSSSSSSs...",
+    "...SSSSSSSSSSSSSSs...",
+    "...sSSSSMMMMSSSSs....",
+    "....sSSSSSSSSSSs.....",
+    ".....sSSSSSSSSs......",
+    "....dOOsSSSSsOOd.....",
+    "..dOOOOOdSSdOOOOOd...",
+    ".dOOOOOOOdddOOOOOOd..",
+    "dOOOOwOOOOOOOOwOOOOd.",
+    "dOOOOwOOOOOOOOwOOOOd.",
+    "dOOOOOOOOOOOOOOOOOOd.",
+]
+PORTRAIT_KEY = {"H": "hair", "h": "hairhi", "S": "skin", "s": "skinsh", "G": "frame", "L": "lens", "l": "glint", "K": "ink",
+                "M": "mouth", "O": "hoodie", "d": "hoodiedk", "w": "string"}
 ALSO = "Also worked with: Rust, TypeScript, SvelteKit, Laravel, Docker, PostgreSQL"
 
 W = 360
@@ -108,12 +148,15 @@ def frame(l, h):
         l.dot(x, y, "corner")
 
 
+PORTRAIT_PAL = {"hairhi": "#3a3350", "skinsh": "#c98d6c", "glint": "#ffffff", "mouth": "#9c5b4f", "string": "#cfc9f2"}
 CARD_DAY = {"page": "#ffffff", "lit": "#b0571e", "lithi": "#ffcb6b", "label": "#1f2a52", "off": "#c9dbe2", "sky0": "#eef6f4", "sky1": "#dcecea", "sky2": "#a9c6cf"}
 
 
 def compose(pal, still=False):
-    rows_y = 30
-    ach_head = rows_y + len(STATS) * 13 + 10
+    top = 74  # the identity block: portrait on the left, who-is-this on the right
+    rows_y = top + 30
+    legend_y = rows_y + len(STATS) * 13 + 1
+    ach_head = legend_y + 18
     ach_y = ach_head + 16
     quest_head = ach_y + len(ACHIEVEMENTS) * 20 + 6
     quest_y = quest_head + 16
@@ -123,11 +166,26 @@ def compose(pal, still=False):
 
     base = Layer()
     frame(base, H)
-    base.text(PAD + 4, 11, "Stats", "lit")
-    base.text(W - PAD - 4 - width("Lv 1-10"), 11, "Lv 1-10", "sub")
+    # portrait in its own little frame
+    px, py, box = PAD + 4, 10, 52
+    base.rect(px, py, box, box, "thatch")
+    base.rect(px + 1, py + 1, box - 2, box - 2, "sky1")
+    for j, row in enumerate(PORTRAIT[: (box - 4) // 2]):  # drawn at 2x; head and shoulders fill the frame
+        for i, ch in enumerate(row):
+            if ch in PORTRAIT_KEY:
+                base.rect(px + 5 + i * 2, py + 3 + j * 2, 2, 2, PORTRAIT_KEY[ch])
+    ix = px + box + 8
+    base.text(ix, py + 1, "Wan Aqil", "text", 2)
+    for i, (label, value) in enumerate(IDENTITY):
+        y = py + 21 + i * 10
+        base.text(ix, y, label, "lit")
+        base.text(ix + 34, y, value, "text")
+
+    base.text(PAD + 4, top + 11, "Stats", "lit")
+    base.text(W - PAD - 4 - width("Lv 1-10"), top + 11, "Lv 1-10", "sub")
     for x in range(PAD + 4, W - PAD - 4):
         if x % 2 == 0:
-            base.dot(x, 23, "sky2")
+            base.dot(x, top + 23, "sky2")
 
     filled = []
     for i, (name, lv) in enumerate(STATS):
@@ -142,6 +200,7 @@ def compose(pal, still=False):
             seg.rect(BAR_X + s * (SEG_W + 1), y, SEG_W, 1, "lithi")
             filled.append((0.25 + i * 0.12 + s * 0.06, seg))
 
+    base.text(PAD + 4, legend_y, LEGEND, "sub")
     base.text(PAD + 4, ach_head, "Achievements", "lit")
     for x in range(PAD + 4, W - PAD - 4):
         if x % 2 == 0:
@@ -177,8 +236,10 @@ def compose(pal, still=False):
     longest = max(PAD + 16 + width(t) for _, t in ACHIEVEMENTS)
     assert longest < W - PAD, f"an achievement line is too long ({longest}px)"
     assert PAD + 4 + width(ALSO) < W - PAD, "the 'also worked with' line is too long"
+    assert PAD + 4 + width(LEGEND) < W - PAD, f"the legend is too long ({PAD + 4 + width(LEGEND)}px)"
+    assert max(PAD + 4 + 52 + 8 + 34 + width(v) for _, v in IDENTITY) < W - PAD, "an identity line is too long"
 
-    desc = "Character card. Stats, self-rated from 1 to 10: " + ", ".join(f"{n} {lv}" for n, lv in STATS) + ". Achievements: " + \
+    desc = "Character card for Wan Aqil. " + " ".join(f"{k}: {v}." for k, v in IDENTITY) + " Stats, self-rated from 1 to 10 (5-6 shipped and relied on, 7-8 designed and hardened, 9-10 can teach it): " + ", ".join(f"{n} {lv}" for n, lv in STATS) + ". Achievements: " + \
         "; ".join(f"{t}: {p}" for t, p in ACHIEVEMENTS) + ". Quests: " + "; ".join(f"{s}: {q}" for s, q in QUESTS) + ". " + ALSO + "."
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W * 4}" height="{H * 4}" shape-rendering="crispEdges" fill="none" role="img">'
             f"<title>{desc}</title><style>{''.join(css)}</style>{''.join(body)}</svg>\n")
@@ -190,7 +251,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets"))
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    for name, pal in (("night", NIGHT), ("day", dict(DAY, **CARD_DAY))):
+    for name, pal in (("night", dict(NIGHT, **PORTRAIT_PAL)), ("day", dict(DAY, **CARD_DAY, **PORTRAIT_PAL))):
         path = os.path.join(args.out, f"sheet-{name}.svg")
         svg = compose(pal, args.still)  # build fully first, then swap the file in
         with open(path + ".tmp", "w", encoding="utf-8") as fh:
