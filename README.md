@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/scene-day.svg">
-  <img src="assets/scene-night.svg" width="100%" alt="Pixel-art scene in Ipoh, Malaysia. I write a spec in a workshop, small robots carry crates to a review gate, one is sent back and fixed, and then BulanKu, IramaBot and the homelab light up. Last Call is still under scaffolding.">
+  <source media="(prefers-color-scheme: light)" srcset="assets/scene-day.svg?v=3">
+  <img src="assets/scene-night.svg?v=3" width="100%" alt="Pixel-art scene in Ipoh, Malaysia. I write a spec in a workshop, small robots carry crates to a review gate, one is sent back and fixed, and the buildings along the road light up one by one. The last one is still under scaffolding.">
 </picture>
 
 ### Hi, I'm Aqil 👋
@@ -15,31 +15,21 @@ These days I build with AI agents. They write the first draft, and I'm the one w
 
 *If something breaks, I want to know why before I fix it.*
 
-Most of my code is private, so here is what I have built and how I know it works.
+Most of my code is private, so here is what I can do, and the proof for each.
 
-### BulanKu
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/sheet-day.svg?v=3">
+  <img src="assets/sheet-night.svg?v=3" width="100%" alt="Character card. Stats, self-rated from 1 to 10: Networks 6, Infrastructure 6, PHP and WordPress 6, Python 6, Testing 7, AI agents 7. Achievements: Race Condition Hunter, 50 processes and 1 slot, my test caught a MariaDB bug. Bring Your Own ONT, swapped two ISPs' fiber boxes for SFP GPON sticks. Two Buildings, One Plan, planned the office network and led the cabling. Zero Data Lost, the server's boot drive died, rebuilt with no files lost. The Music Didn't Stop, YouTube broke the bot and the fix shipped that week. Upstream, opened a pull request to an open-source AI project. Quests: in progress, CI/CD with tests and releases for Last Call; next, AWS built with Terraform; next, a small RAG project. Also worked with Rust, TypeScript, SvelteKit, Laravel, Docker and PostgreSQL.">
+</picture>
 
-An Android app built on a rules engine for Islamic law. When the facts are unclear, it refuses to answer instead of guessing. Every rule names its source, and no rule goes live until a qualified scholar approves it. It has 600+ tests.
+### Projects
 
-Status: test build, not released. Built with TypeScript, Expo and SQLCipher.
+- **BulanKu**: an Android app on a rules engine for Islamic law. When the facts are unclear, it refuses to guess. Test build, not released.
+- **IramaBot**: a music bot on a private Discord server. Live, with 850+ tests behind every deploy.
+- **Last Call**: a WordPress plugin for promos with limited slots. Still being built; the code goes public when it is finished.
+- **Homelab**: one Proxmox server for bots, media and isolated build machines. Live.
 
-### IramaBot
-
-A music bot that runs on a private Discord server. When YouTube changed and playback broke in November, I found the cause and shipped the fix to production. Every change must pass 850+ tests before it deploys, and a daily check looks for the next break.
-
-Status: live. Built with Python, Docker and GitHub Actions.
-
-### Homelab
-
-One Proxmox server running bots, media and isolated build machines. Its boot drive died in July. I rebuilt it from saved configs and lost no data.
-
-Status: live.
-
-### Last Call
-
-A WordPress plugin for promos with limited slots. When 50 people submit at the same moment for the last slot, exactly one must get it. I test that with 50 real WordPress processes. An early run caught a bug that ordinary tests could not: newer MariaDB versions reject the second of two clashing updates instead of making it wait, so open slots went unfilled. It is fixed, and in every run since, exactly the right number got in.
-
-Status: still being built. The code will be public when it is finished. Built with PHP and MariaDB.
+Demos of each are coming to justcodeaqil.dev.
 
 ### Open source
 

@@ -72,6 +72,7 @@ FONT = {
     "e": ["", "", ".##.", "#..#", "####", "#...", ".###"],
     "f": [".##", "#..", "###", "#..", "#..", "#..", "#.."],
     "g": ["", "", ".###", "#..#", "#..#", "#..#", ".###", "...#", ".##."],
+    "h": ["#...", "#...", "###.", "#..#", "#..#", "#..#", "#..#"],
     "i": ["#", ".", "#", "#", "#", "#", "#"],
     "k": ["#...", "#...", "#..#", "#.#.", "##..", "#.#.", "#..#"],
     "l": ["#.", "#.", "#.", "#.", "#.", "#.", ".#"],
@@ -309,8 +310,8 @@ def world():
     # --- words
     l.text(10, 9, "Wan Aqil", "text", 2)
     l.text(10, 30, "AI-native full-stack engineer", "sub")
-    for word, cx, c in [("spec", 36, "step"), ("build", 94, "step"), ("review", 144, "step"),
-                        ("BulanKu", 196, "label"), ("IramaBot", 243, "label"), ("Homelab", 289, "label"), ("Last Call", 334, "label")]:
+    # The ground names the steps, not the projects: the buildings are "what gets shipped", the card lists the work.
+    for word, cx, c in [("spec", 36, "step"), ("build", 94, "step"), ("review", 144, "step"), ("ship", 262, "step")]:
         l.text(cx - text_width(word) // 2, 107, word, c)
     return l
 
@@ -622,7 +623,7 @@ def compose(pal, freeze=None):
         css.append(f"*{{animation-play-state:paused!important;animation-delay:-{freeze}s!important}}")
 
     title = ("Pixel-art night scene in Ipoh: Wan Aqil writes a spec in a workshop, small robots carry crates to a review gate, "
-             "one is sent back and fixed, and BulanKu, IramaBot and the homelab light up. Last Call is still under construction.")
+             "one is sent back and fixed, and the buildings along the road light up one by one. The last one is still under construction.")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W * 4}" height="{H * 4}" shape-rendering="crispEdges" fill="none" role="img">'
             f"<title>{title}</title><style>{''.join(css)}</style>{''.join(body)}</svg>\n")
 
@@ -639,8 +640,10 @@ def main():
     for name, pal in (("night", NIGHT), ("day", DAY)):
         for t in args.at or [None]:
             path = os.path.join(args.out, f"scene-{name}{'' if t is None else f'-{t}'}.svg")
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(compose(pal, t))
+            svg = compose(pal, t)  # build fully first: a failed build must never leave an empty file behind
+            with open(path + ".tmp", "w", encoding="utf-8") as fh:
+                fh.write(svg)
+            os.replace(path + ".tmp", path)
             print(f"{path}  {os.path.getsize(path) / 1024:.0f} KB")
 
 
