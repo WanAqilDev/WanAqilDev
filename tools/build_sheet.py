@@ -54,6 +54,7 @@ FONT.update({
     ",": ["", "", "", "", "", "", "#", "#"],
     "'": ["#", "#", "", "", "", "", ""],
     "+": ["", "", ".#.", "###", ".#.", "", ""],
+    "%": ["##..#", "##..#", "...#.", "..#..", ".#...", "#..##", "#..##"],
     "(": [".#", "#.", "#.", "#.", "#.", "#.", ".#"],
     ")": ["#.", ".#", ".#", ".#", ".#", ".#", "#."],
     "/": ["...#", "...#", "..#.", "..#.", ".#..", ".#..", "#..."],
@@ -88,6 +89,11 @@ IDENTITY = [  # drafted 2026-12-22 from the fact bank; Snow checks each line
     ("Origin", "Ipoh. Electronics, then networks"),
     ("Trait", "reads the logs first"),
     ("Gear", "MikroTik, Proxmox, Claude Code"),
+    ("Speaks", "Malay, English, Mandarin (about HSK 1)"),
+]
+SIDE_QUESTS = [  # small things built for the people around him (fact bank / memory; Snow agreed 2026-12-22)
+    ("Kutub", "a book tracker that found the same book 72% cheaper"),
+    ("Jukebox panel", "extra players for the office party jukebox"),
 ]
 LEGEND = "5-6 shipped, relied on   7-8 designed, hardened   9-10 can teach"
 
@@ -153,14 +159,16 @@ CARD_DAY = {"page": "#ffffff", "lit": "#b0571e", "lithi": "#ffcb6b", "label": "#
 
 
 def compose(pal, still=False):
-    top = 74  # the identity block: portrait on the left, who-is-this on the right
+    top = 84  # the identity block: portrait on the left, who-is-this on the right
     rows_y = top + 30
     legend_y = rows_y + len(STATS) * 13 + 1
     ach_head = legend_y + 18
     ach_y = ach_head + 16
     quest_head = ach_y + len(ACHIEVEMENTS) * 20 + 6
     quest_y = quest_head + 16
-    also_y = quest_y + len(QUESTS) * 12 + 6
+    side_head = quest_y + len(QUESTS) * 12 + 6
+    side_y = side_head + 16
+    also_y = side_y + len(SIDE_QUESTS) * 12 + 6
     H = also_y + 20
     build_scene.H = H  # Layer clips to the module's canvas size, which is the banner's by default
 
@@ -175,11 +183,12 @@ def compose(pal, still=False):
             if ch in PORTRAIT_KEY:
                 base.rect(px + 5 + i * 2, py + 3 + j * 2, 2, 2, PORTRAIT_KEY[ch])
     ix = px + box + 8
+    id_col = max(width(label) for label, _ in IDENTITY) + 6  # values line up after the longest label
     base.text(ix, py + 1, "Wan Aqil", "text", 2)
     for i, (label, value) in enumerate(IDENTITY):
         y = py + 21 + i * 10
         base.text(ix, y, label, "lit")
-        base.text(ix + 34, y, value, "text")
+        base.text(ix + id_col, y, value, "text")
 
     base.text(PAD + 4, top + 11, "Stats", "lit")
     base.text(W - PAD - 4 - width("Lv 1-10"), top + 11, "Lv 1-10", "sub")
@@ -222,6 +231,16 @@ def compose(pal, still=False):
             base.art(PAD + 4, y, ["#######", "#.....#", "#.....#", "#.....#", "#.....#", "#.....#", "#######"], {"#": "sub"})
         base.text(PAD + 16, y, status, "lit" if status == "In progress" else "sub")
         base.text(PAD + 16 + 62, y, quest, "text")
+    base.text(PAD + 4, side_head, "Side quests", "lit")
+    for x in range(PAD + 4, W - PAD - 4):
+        if x % 2 == 0:
+            base.dot(x, side_head + 12, "sky2")
+    side_col = max(width(n) for n, _ in SIDE_QUESTS) + 8
+    for i, (name, what) in enumerate(SIDE_QUESTS):
+        y = side_y + i * 12
+        base.art(PAD + 4, y, ["...#...", "..###..", "#######", ".#####.", "..###..", ".##.##.", ".#...#."], {"#": "lit"})  # a small star
+        base.text(PAD + 16, y, name, "text")
+        base.text(PAD + 16 + side_col, y, what, "sub")
     base.text(PAD + 4, also_y, ALSO, "sub")
 
     css = []
@@ -237,10 +256,11 @@ def compose(pal, still=False):
     assert longest < W - PAD, f"an achievement line is too long ({longest}px)"
     assert PAD + 4 + width(ALSO) < W - PAD, "the 'also worked with' line is too long"
     assert PAD + 4 + width(LEGEND) < W - PAD, f"the legend is too long ({PAD + 4 + width(LEGEND)}px)"
-    assert max(PAD + 4 + 52 + 8 + 34 + width(v) for _, v in IDENTITY) < W - PAD, "an identity line is too long"
+    assert max(PAD + 16 + max(width(n) for n, _ in SIDE_QUESTS) + 8 + width(w) for _, w in SIDE_QUESTS) < W - PAD, "a side quest line is too long"
+    assert max(PAD + 4 + 52 + 8 + max(width(k) for k, _ in IDENTITY) + 6 + width(v) for _, v in IDENTITY) < W - PAD, "an identity line is too long"
 
     desc = "Character card for Wan Aqil. " + " ".join(f"{k}: {v}." for k, v in IDENTITY) + " Stats, self-rated from 1 to 10 (5-6 shipped and relied on, 7-8 designed and hardened, 9-10 can teach it): " + ", ".join(f"{n} {lv}" for n, lv in STATS) + ". Achievements: " + \
-        "; ".join(f"{t}: {p}" for t, p in ACHIEVEMENTS) + ". Quests: " + "; ".join(f"{s}: {q}" for s, q in QUESTS) + ". " + ALSO + "."
+        "; ".join(f"{t}: {p}" for t, p in ACHIEVEMENTS) + ". Quests: " + "; ".join(f"{s}: {q}" for s, q in QUESTS) + ". Side quests: " + "; ".join(f"{n}, {w}" for n, w in SIDE_QUESTS) + ". " + ALSO + "."
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W * 4}" height="{H * 4}" shape-rendering="crispEdges" fill="none" role="img">'
             f"<title>{desc}</title><style>{''.join(css)}</style>{''.join(body)}</svg>\n")
 
