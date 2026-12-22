@@ -40,7 +40,7 @@ NIGHT = {
     "room": "#4b3150", "stone": "#a79fc0", "stonedk": "#7d7599", "metal": "#6f7aa8", "metaldk": "#4d5685",
     "off": "#2a2850", "lit": "#ffcb6b", "lithi": "#fff0c2", "awning": "#d9596b", "awning2": "#f3e6d0",
     "scaf": "#c79a5b", "text": "#f7e8c3", "sub": "#cfc9f2", "label": "#f7e8c3", "step": "#ffcb6b",
-    "hair": "#1d1826", "skin": "#e0a983", "hoodie": "#4fa08c", "hoodiedk": "#3a7d6f", "trouser": "#2d3157", "ink": "#1d1826",
+    "hair": "#1d1826", "skin": "#e0a983", "hoodie": "#34374d", "hoodiedk": "#22243a", "frame": "#0f0d16", "lens": "#cfe9f2", "trouser": "#2d3157", "ink": "#1d1826",
     "a1": "#5cc2c7", "a2": "#f08a7a", "a3": "#b99af0", "adk": "#2d2a52", "eye": "#fff0c2",
     "crate": "#c98f55", "cratedk": "#8f6140", "ok": "#6fd08c", "no": "#f0616d", "paper": "#f7e8c3", "led": "#6fd08c",
     "uniform": "#e9e4fb", "uniformdk": "#8f89c4", "glass": "#bfe3ee", "note": "#fff0c2",
@@ -354,13 +354,13 @@ def leds(phase):
     return l
 
 
-SNOW = [
-    "..HHHH....",
-    ".HHHHHH...",
-    ".HHHSSS...",
-    ".HHSKSK...",
-    ".HHSSSS...",
-    "..dSSS....",
+SNOW = [  # matches the GitHub avatar: messy dark hair, round glasses, dark hoodie
+    "..HH.HH...",
+    ".HHHHHHH..",
+    ".HHSSSSS..",
+    ".HHGLGLG..",
+    ".HHSSSSS..",
+    "..dSSSS...",
     ".dOOOO....",
     "dOOOOOO%s",
     "dOOOOO....",
@@ -376,7 +376,7 @@ def snow(frame):
     rows[7] = "dOOOOOO" + ("SSS" if frame == 0 else "S..")
     if frame == 1:
         rows[6] = ".dOOOO.SS."
-    l.art(27, 74, rows, {"H": "hair", "S": "skin", "K": "ink", "O": "hoodie", "d": "hoodiedk", "T": "trouser"})
+    l.art(27, 74, rows, {"H": "hair", "S": "skin", "K": "ink", "G": "frame", "L": "lens", "O": "hoodie", "d": "hoodiedk", "T": "trouser"})
     l.rect(28, 86, 5, 2, "wooddk")  # stool
     return l
 
