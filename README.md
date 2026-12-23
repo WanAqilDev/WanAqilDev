@@ -5,7 +5,7 @@
 
 ### Hi, I'm Aqil 👋
 
-I studied electronics, then spent years on the physical side of IT: CCTV, network cable through ceilings, twelve-hour factory shifts. Somewhere along the way I started writing the software instead. I still like knowing how a thing works all the way down: the cable, the server, the code, and now the reasoning of the model that wrote half of it.
+I studied electronics, then spent years on the physical side of IT: CCTV, network cable through ceilings, twelve-hour factory shifts. Somewhere along the way I started writing the software instead. I still like knowing how the whole thing works, from the cable up.
 
 These days I build with AI agents. They write the first draft, and I'm the one who sends it back. At work I co-lead development of a franchise ERP used by 200+ outlets, in Rust, SvelteKit and PostgreSQL.
 
@@ -15,7 +15,7 @@ These days I build with AI agents. They write the first draft, and I'm the one w
 
 *If something breaks, I want to know why before I fix it.*
 
-Most of my code is private, so here is what I can do, and the proof for each.
+Most of my code is private, so here's a character card instead. I rated myself, so ask me about any of it.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/sheet-day.svg?v=6">
@@ -33,7 +33,7 @@ Most of my code is private, so here is what I can do, and the proof for each.
 | 7-8 | I designed it, tested it hard, and fixed it when it broke |
 | 9-10 | I could teach it, and others come to me for it |
 
-The proof for each level is on the card. Languages I have worked in mostly alongside AI agents are listed without a level.
+These are my own ratings. Languages I have worked in mostly alongside AI agents are listed without a level.
 
 </details>
 
