@@ -72,11 +72,10 @@ STATS = [  # (name, level out of 10); Linux and CI/CD added 2026-12-22 (Snow: Gi
     ("AI agents", 7),
 ]
 ACHIEVEMENTS = [  # (title, one line of proof)
-    ("Race Condition Hunter", "50 processes, 1 slot: my test caught a MariaDB bug"),
     ("Bring Your Own ONT", "swapped two ISPs' fiber boxes for SFP GPON sticks"),
     ("Two Buildings, One Plan", "planned the office network and led the cabling"),
-    ("Zero Data Lost", "the server's boot drive died: rebuilt, no files lost"),
-    ("The Music Didn't Stop", "YouTube broke the bot: the fix shipped that week"),
+    ("No Way Out", "my homelab died and set me free. I rebuilt it"),
+    ("The Music Didn't Stop", "okay, it did. I blame YouTube. but hey, it's back now"),
     ("Upstream", "opened a pull request to an open-source AI project"),
 ]
 QUESTS = [  # (status, quest): only quests Snow committed to on 2026-12-22; status words, never percentages
